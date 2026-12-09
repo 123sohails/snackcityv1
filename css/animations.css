@@ -1,0 +1,185 @@
+/* ==========================================================================
+   SnackCity — Editorial Transitions & Micro-Interactions
+   Purposeful, silky motion respecting prefers-reduced-motion.
+   ========================================================================== */
+
+/* Scroll Reveal with subtle scale & glide for below-the-fold sections */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px) scale(0.988);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Keep above-the-fold heroes rock-steady on navigation */
+html.reveal-ready .hero [data-reveal],
+html.reveal-ready .page-hero [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+[data-reveal-delay="1"] { transition-delay: 0.08s; }
+[data-reveal-delay="2"] { transition-delay: 0.16s; }
+[data-reveal-delay="3"] { transition-delay: 0.24s; }
+
+/* Staggered card entrance for dynamic grids (Menu filters, Franchise, Locator) */
+@keyframes scCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.is-entering {
+  animation: scCardEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 45ms);
+}
+
+/* Smooth cross-fade when switching branch gallery photos */
+@keyframes scImgFade {
+  from {
+    opacity: 0.35;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.is-img-swapping {
+  animation: scImgFade 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Nav link underline & subtle pill glide */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%) scaleX(0);
+  width: 18px;
+  height: 2.5px;
+  border-radius: 2px;
+  background-color: var(--sc-yellow);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Tactile button press & arrow nudge */
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn svg,
+.link-arrow svg {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn:hover svg,
+.link-arrow:hover svg {
+  transform: translateX(4px);
+}
+
+/* Branch thumb hover & active ring */
+.branch-thumb {
+  transition: transform 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+}
+
+.branch-thumb:hover {
+  transform: translateY(-2px);
+}
+
+/* Interactive map pin pulse & smooth modal entrance */
+.map-pin-btn circle {
+  transition: r 0.25s ease, fill 0.25s ease, stroke 0.25s ease;
+}
+
+.sc-modal {
+  transition: opacity 0.25s ease;
+}
+
+.sc-modal.is-open .sc-modal-dialog {
+  animation: scModalIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes scModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile drawer entrance */
+.mobile-drawer.is-open {
+  animation: scDrawerIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes scDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility: honor reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  main,
+  .is-entering,
+  .is-img-swapping,
+  .sc-modal.is-open .sc-modal-dialog,
+  .mobile-drawer.is-open {
+    animation: none !important;
+  }
+
+  html.reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card,
+  .card-media img,
+  .btn,
+  .nav-link::after,
+  .branch-thumb,
+  .carousel-track,
+  .video-stage.is-playing img {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .card:hover,
+  .btn:hover,
+  .btn:active,
+  .branch-thumb:hover {
+    transform: none;
+  }
+}

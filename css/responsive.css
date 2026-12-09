@@ -1,0 +1,251 @@
+/* ==========================================================================
+   SnackCity — Responsive Breakpoints (Laptop, Tablet, Mobile)
+   Intentional multi-device layouts with zero horizontal overflow.
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .category-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+
+  .footer-grid > div:last-child {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-links,
+  .nav-actions .btn {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid,
+  .page-hero-grid,
+  .split,
+  .vm-grid,
+  .enquiry-panel,
+  .branch-card,
+  .locator-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-grid > *,
+  .page-hero-grid > *,
+  .split > *,
+  .vm-grid > *,
+  .enquiry-panel > *,
+  .branch-card > *,
+  .locator-split > * {
+    min-width: 0;
+  }
+
+  .map-panel {
+    position: static;
+    order: -1;
+  }
+
+  .featured-branch-card {
+    flex: 0 0 78%;
+  }
+
+  .split--reverse .split-media {
+    order: 0;
+  }
+
+  .hero-float-card {
+    left: 1rem;
+    bottom: 1rem;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 3 Franchise Models: Horizontal snap slider with next-card peek on tablet & mobile */
+  .franchise-slider-grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 0.5rem;
+  }
+
+  .franchise-slider-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .franchise-slider-grid > * {
+    flex: 0 0 66%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  .franchise-mobile-tabs {
+    display: flex;
+  }
+
+  .mosaic-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .mosaic-item--tall {
+    grid-column: span 2;
+  }
+
+  .branch-media-col {
+    border-right: none;
+    border-bottom: 1px solid var(--sc-border);
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-h: 70px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .leadership-strip,
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-pill {
+    max-width: 100%;
+    flex-wrap: wrap;
+    letter-spacing: 0.04em;
+    font-size: 0.68rem;
+  }
+
+  /* Reviews horizontal slide with subtle next-card peek */
+  .carousel-track {
+    gap: 1rem;
+  }
+
+  .review-card {
+    flex: 0 0 86%;
+    padding: 1.35rem;
+  }
+
+  .featured-branch-card {
+    flex: 0 0 88%;
+  }
+
+  .franchise-slider-grid > * {
+    flex: 0 0 86%;
+  }
+
+  /* Horizontal swipeable filter pills on mobile */
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 0.35rem;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+  }
+
+  .hero-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .mosaic-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mosaic-item--tall {
+    grid-column: span 1;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-grid > div:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-float-card {
+    position: static;
+    max-width: 100%;
+    margin-top: 0.85rem;
+  }
+
+  .hero-ctas .btn,
+  .hero-ctas {
+    width: 100%;
+  }
+
+  .hero-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .category-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .cat-stat {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .cat-stat strong {
+    font-size: 0.86rem;
+  }
+
+  .cat-stat span {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.48rem;
+  }
+
+  .branch-thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .branch-details-list div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-logo-img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-lockup-name {
+    font-size: 1.12rem;
+  }
+
+  .brand-lockup-sub {
+    display: none;
+  }
+}
+

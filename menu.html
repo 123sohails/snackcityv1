@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu &amp; Reviews | SnackCity&reg;</title>
+  <meta name="description" content="Explore SnackCity's 8 official food categories — Fried Chicken, Pizza, Burgers, Wraps, Mocktails, Sandwiches, Fries, and Shawarma — plus customer review placeholders.">
+  <meta property="og:title" content="Menu &amp; Reviews | SnackCity&reg;">
+  <meta property="og:description" content="Browse SnackCity's official menu categories and guest review space.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/logo/snackcity-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="menu">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div data-reveal>
+          <span class="eyebrow">Our Menu &amp; Guest Voices</span>
+          <h1>Diverse Flavors. Standardized Quality.</h1>
+          <p class="page-hero-lead">
+            From spicy and savory to sweet and tangy, SnackCity&rsquo;s menu spans eight signature categories. Official category counts below are taken directly from our 2026 brochure.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a class="btn btn--primary btn--sm" href="#menu-catalog">Browse Menu Categories</a>
+            <a class="btn btn--outline btn--sm" href="#reviews">Customer Reviews</a>
+          </div>
+        </div>
+        <div class="page-hero-media" data-reveal data-reveal-delay="1">
+          <img src="assets/images/hero-feast.webp" alt="Assorted SnackCity food spread placeholder" width="1344" height="756">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section A: Menu -->
+    <section class="section" id="menu-catalog">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Section A &mdash; Menu</span>
+            <h2 class="section-title">Official Categories &amp; Dish Showcase</h2>
+          </div>
+          <p class="section-lead">
+            Filter by category below. Individual item names and city prices are clearly labelled placeholders ready for branch-specific updates.
+          </p>
+        </div>
+
+        <div class="notice-banner" role="note" data-reveal>
+          <span class="notice-badge">Menu Note</span>
+          <span id="menu-pricing-note">Loading menu pricing note&hellip;</span>
+        </div>
+
+        <!-- Unified Official Categories & Filter Bar -->
+        <div class="filter-bar" id="menu-filter-bar" role="toolbar" aria-label="Filter menu items by category"></div>
+
+        <!-- Menu Grid -->
+        <div class="grid-3" id="menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section B: Customer Reviews -->
+    <section class="section section--ivory" id="reviews">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Section B &mdash; Customer Reviews</span>
+            <h2 class="section-title">Guest Experiences Across Our Outlets</h2>
+          </div>
+          <p class="section-lead">
+            Authentic dining and takeaway feedback slots, ready to be populated with verified customer testimonials.
+          </p>
+        </div>
+
+        <div class="notice-banner" role="note" data-reveal>
+          <span class="notice-badge">Placeholders</span>
+          <span id="reviews-notice">Loading reviews notice&hellip;</span>
+        </div>
+
+        <div class="carousel-shell" data-reveal>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="reviews-track"></div>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="reviews-dots" aria-label="Review slide indicators"></div>
+            <div class="carousel-arrows">
+              <button type="button" class="icon-btn" id="reviews-prev" aria-label="Previous review">&larr;</button>
+              <button type="button" class="icon-btn" id="reviews-next" aria-label="Next review">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="data/menu-data.js"></script>
+  <script src="data/reviews-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>

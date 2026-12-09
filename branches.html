@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Branches &amp; Outlet Locator | SnackCity&reg;</title>
+  <meta name="description" content="Explore SnackCity's featured outlets, interactive South India city map, and searchable directory across 23 brochure-listed cities.">
+  <meta property="og:title" content="Branches &amp; Outlet Locator | SnackCity&reg;">
+  <meta property="og:description" content="Featured branch galleries, videos, and searchable city locator across Andhra Pradesh, Telangana, and Karnataka.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/logo/snackcity-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="branches">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <!-- Branches Hero -->
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div data-reveal>
+          <span class="eyebrow">Explore SnackCity</span>
+          <h1>32+ Claimed Outlets &amp; 23 Listed Cities</h1>
+          <p class="page-hero-lead">
+            From our founding city of Proddatur in 2019 to 23 cities and towns named in the 2026 brochure across Andhra Pradesh, Telangana, and Karnataka.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a class="btn btn--primary btn--sm" href="#featured-branches">Featured Outlets</a>
+            <a class="btn btn--outline btn--sm" href="#find-snackcity">Find Near You</a>
+          </div>
+        </div>
+        <div class="page-hero-media" data-reveal data-reveal-delay="1">
+          <img src="assets/images/restaurant-interior.webp" alt="Modern QSR dining interior placeholder" width="1344" height="756">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Featured Branches Horizontal Carousel -->
+    <section class="section" id="featured-branches">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Section 1 &mdash; Featured Branches</span>
+            <h2 class="section-title">Outlet Galleries &amp; Video Previews</h2>
+          </div>
+          <p class="section-lead">
+            Swipe or use the arrows below to browse featured profiles. Click thumbnails to switch photos or launch the branch video preview.
+          </p>
+        </div>
+
+        <div class="notice-banner" role="note" data-reveal>
+          <span class="notice-badge">Verification Note</span>
+          <span>
+            Per the 2026 brochure, <strong>32+ outlets</strong> are claimed across A.P &amp; T.S and <strong>23 cities/towns</strong> are listed by name. Exact street addresses, direct outlet phone numbers, photos, and videos are clearly marked placeholders until verified outlet media is supplied.
+          </span>
+        </div>
+
+        <div class="featured-carousel-viewport" id="featured-branches-viewport" data-reveal>
+          <div class="featured-carousel-track" id="featured-branches-track"></div>
+        </div>
+
+        <div class="carousel-controls" data-reveal>
+          <div class="carousel-dots" id="featured-dots" aria-label="Featured branch slide indicators"></div>
+          <div class="carousel-arrows">
+            <button type="button" class="icon-btn" id="featured-prev" aria-label="Previous featured branch">&larr;</button>
+            <button type="button" class="icon-btn" id="featured-next" aria-label="Next featured branch">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Find a SnackCity Near You (Split Map + Vertical Locator) -->
+    <section class="section section--ivory" id="find-snackcity">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Section 2 &mdash; City Locator &amp; Map</span>
+            <h2 class="section-title">Find a SnackCity Near You</h2>
+          </div>
+          <p class="section-lead">
+            Search all 23 brochure-listed cities by name or filter by state, then select any city to inspect its regional pin and Google Maps directions.
+          </p>
+        </div>
+
+        <div class="locator-split" data-reveal>
+          <!-- Left: Filters + Vertical Branch List -->
+          <div>
+            <div class="locator-controls">
+              <label class="sr-only" for="city-search-input">Search SnackCity cities</label>
+              <input id="city-search-input" class="locator-search" type="search" placeholder="Search city (e.g., Proddatur, Tirupathi, Bhainsa, BNG)...">
+              <div class="filter-bar" id="locator-region-tabs" role="toolbar" aria-label="Filter cities by state" style="margin-bottom:0;"></div>
+              <div id="city-count-label" style="font-size:0.84rem;color:var(--sc-ink-muted);"></div>
+            </div>
+
+            <div class="locator-list" id="locator-list"></div>
+
+            <div style="margin-top:1.25rem;">
+              <button type="button" class="btn btn--outline" id="load-more-cities">Load More Cities</button>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Regional Map Preview -->
+          <aside class="map-panel" aria-label="Interactive South India City Map">
+            <div class="map-panel-head">
+              <h3>South India Footprint Preview</h3>
+              <span class="tag">23 Listed Cities</span>
+            </div>
+            <div class="map-svg-wrap">
+              <svg class="map-svg" id="south-india-map" viewBox="0 0 500 420" role="img" aria-label="Interactive regional map of SnackCity listed cities across Andhra Pradesh, Telangana, and Karnataka"></svg>
+            </div>
+            <div class="map-panel-foot">
+              <div>
+                <div style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--sc-yellow);" id="map-selected-city">Proddatur, Andhra Pradesh</div>
+                <div style="font-size:0.85rem;color:rgba(255,255,255,0.82);" id="map-selected-address"></div>
+              </div>
+              <p class="map-approx-note">
+                Approximate city location shown. Exact outlet street pins will replace city-level markers once verified addresses are supplied.
+              </p>
+              <a class="btn btn--primary btn--sm" id="map-selected-link" href="https://maps.google.com/?q=Proddatur,Andhra+Pradesh" target="_blank" rel="noopener noreferrer">
+                Open in Google Maps &rarr;
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Franchise Opportunity Banner -->
+    <section class="section section--dark">
+      <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;" data-reveal>
+        <div style="max-width:650px;">
+          <span class="eyebrow">Section 3 &mdash; Expand With Us</span>
+          <h2 class="section-title">Want to Bring SnackCity to Your City?</h2>
+          <p class="section-lead">
+            Explore our Take-Away (300&ndash;400 Sq.Ft), Sitting-In (600&ndash;800 Sq.Ft), and Restaurant (800+ Sq.Ft) franchise models backed by 10-day training and 3D outlet design.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.9rem;">
+          <a class="btn btn--primary" href="franchise.html">Explore Franchise</a>
+          <a class="btn btn--outline-light" href="franchise.html#enquire">Franchise Enquiry</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox & Video Player Modal -->
+  <div class="sc-modal" id="branch-media-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="sc-modal-dialog">
+      <div class="sc-modal-head">
+        <h3 id="modal-title">Branch Media</h3>
+        <button type="button" class="sc-modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="sc-modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="data/branches-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/branches.js"></script>
+</body>
+</html>
